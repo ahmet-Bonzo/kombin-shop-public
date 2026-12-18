@@ -1,3 +1,38 @@
+This project was developed as part of the **CEN317 – Engineering Design**
+course at Çukurova University, Department of Computer Engineering.
+
+Kombin Shop is a Django-based e-commerce platform featuring product
+filtering, shopping cart management, secure stock reservations, mock
+payment integration, order tracking and LLM-powered personalised
+outfit recommendations.
+
+## Project Team – Group 4
+
+| Name | Student ID | GitHub |
+|------|------------|--------|
+| Sertaç Başkurt | 2023555017 | [@sertac3310](https://github.com/sertac3310) |
+| Ahmet Eren Aykut | 2023555016 | [@Area1007](https://github.com/Area1007) |
+| Ahmet Hasan Aygün | 2023555015 | [@ahmet-Bonzo](https://github.com/ahmet-Bonzo) |
+
+## Repository Information
+
+The project was originally developed collaboratively in a private
+repository. This public repository was created for academic evaluation
+and source code sharing.
+
+The original commit history remains in the private repository.
+Sensitive configuration files and credentials have been excluded
+for security purposes.
+
+**University:** Çukurova University  
+**Department:** Computer Engineering  
+**Course:** CEN317 – Engineering Design  
+**Academic Year:** 2026–2027  
+**Project Group:** 4
+
+---
+
+
 # Kombin Shop
 
 Django ile geliştirilen giyim mağazası. Ürün filtreleme, süreli stok rezervasyonu, sipariş takibi, test ödemeleri ve yerel dil modeliyle kombin önerileri içerir.
