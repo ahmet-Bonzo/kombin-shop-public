@@ -1,0 +1,28 @@
+{% extends 'shop/base.html' %}{% block title %}Siparişler · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Hesabım</span><h1>Siparişler</h1></div>
+  <span class="count">{{ orders|length }} sipariş</span>
+</div>
+
+<div class="rows">
+  {% for o in orders %}
+  <article class="row row--plain">
+    <div>
+      <p class="row__title"><a class="order-id" href="{% url 'order' o.pk %}">{{ o.id }}</a></p>
+      <p class="row__sub">{{ o.created_at|date:"d.m.Y H:i" }} — {{ o.total }} TL</p>
+      <p class="status payment-status status--{{ o.status }}">{{ o.payment_status_label }}</p>
+    </div>
+    <div class="row__actions">
+      <span class="status status--{{ o.status }}">{{ o.get_status_display }}</span>
+      <a class="btn btn--ghost" href="{% url 'order' o.pk %}{% if o.payment_unconfirmed and o.status == "pending" %}#payment{% endif %}">{% if o.payment_unconfirmed and o.status == "pending" %}Ödemeyi tekrar dene{% else %}Takibi aç →{% endif %}</a>
+    </div>
+  </article>
+  {% empty %}
+  <div class="empty">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-box"/></svg>
+    <p>Sipariş yok.</p>
+    <p><a class="btn" href="{% url 'products' %}">Alışverişe başla</a></p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

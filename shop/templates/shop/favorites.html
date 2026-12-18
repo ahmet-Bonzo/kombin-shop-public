@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}{% block title %}Favoriler · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Listen</span><h1>Favoriler</h1></div>
+  <span class="count">{{ favorites|length }} ürün</span>
+</div>
+
+<div class="rows">
+  {% for f in favorites %}
+  <article class="row">
+    <div class="art-box">{% include 'shop/_art.html' with cat=f.product.category photo=f.photo %}</div>
+    <div>
+      <p class="row__title"><a href="{% url 'product' f.product_id %}{% if f.color %}?color={{ f.color|urlencode }}{% endif %}">{{ f.product.name }}</a></p>
+      <p class="row__sub">{% if f.color %}{{ f.color }} · {% endif %}{{ f.product.price }} TL</p>
+    </div>
+    <div class="row__actions">
+      <form method="post" action="{% url 'favorite-action' f.product_id %}">{% csrf_token %}<input type="hidden" name="enabled" value="0"><input type="hidden" name="color" value="{{ f.color }}"><button class="btn--ghost">Kaldır</button></form>
+    </div>
+  </article>
+  {% empty %}
+  <div class="empty">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-heart"/></svg>
+    <p>Henüz favorin yok.</p>
+    <p><a class="btn" href="{% url 'products' %}">Keşfetmeye başla</a></p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

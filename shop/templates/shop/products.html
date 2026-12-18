@@ -1,0 +1,82 @@
+{% extends 'shop/base.html' %}{% load static %}{% block title %}Ürünler · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Katalog</span>
+    <h1>Ürünler</h1>
+  </div>
+  <span class="count">{{ products|length }} parça</span>
+</div>
+
+<form method="get" class="filters catalogue-filters" role="search">
+  <div class="field catalogue-search">
+    <label for="f-query">Ürün ara</label>
+    <input type="search" id="f-query" name="q" maxlength="120" value="{{ search_query }}" placeholder="Örn. sneaker">
+  </div>
+  <div class="field catalogue-sort">
+    <label for="f-sort">Sırala</label>
+    <select id="f-sort" name="sort">
+      <option value="">Varsayılan</option>
+      <option value="price-asc"{% if request.GET.sort == 'price-asc' %} selected{% endif %}>En düşük fiyat</option>
+      <option value="price-desc"{% if request.GET.sort == 'price-desc' %} selected{% endif %}>En yüksek fiyat</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-audience">Koleksiyon</label>
+    <select name="audience" id="f-audience">
+      <option value="">Tümü</option>
+      {% for value, label in audiences %}
+        <option value="{{ value }}"{% if request.GET.audience == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field field--wide">
+    <label for="f-category">Kategori</label>
+    <select name="category" id="f-category"><option value="">Tüm kategoriler</option>{% for c in categories %}<option value="{{ c.id }}" data-kind="{% if c.name == 'Ayakkabı' %}shoe{% else %}clothing{% endif %}"{% if request.GET.category == c.id|stringformat:"s" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  </div>
+  <div class="field">
+    <label for="f-size" data-size-label>{% if category_kind == "shoe" %}Numara (EU){% elif category_kind == "clothing" %}Beden{% else %}Beden / Numara{% endif %}</label>
+    <select name="size" id="f-size">
+      <option value="">Tümü</option>
+      {% for value, kind in sizes %}
+        <option value="{{ value }}" data-kind="{{ kind }}"{% if category_kind and category_kind != kind %} hidden disabled{% elif request.GET.size == value %} selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-color">Renk</label>
+    <select name="color" id="f-color">
+      <option value="">Tümü</option>
+      {% for value in colors %}
+        <option value="{{ value }}"{% if request.GET.color == value %} selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button>Filtrele</button>
+  <a class="reset" href="{% url 'products' %}">Temizle</a>
+</form>
+{% if chips %}
+  <nav class="filter-chips" aria-label="Etkin filtreler">
+    {% for chip in chips %}
+      <a href="{{ chip.url }}" aria-label="{{ chip.label }} filtresini kaldır">{{ chip.label }} <span aria-hidden="true">×</span></a>
+    {% endfor %}
+  </nav>
+{% endif %}
+<script src="{% static 'shop/js/catalogue.js' %}" defer></script>
+
+<div class="grid">{% for p in products %}
+  <article class="card">
+    <a class="card__media" href="{% url 'product' p.pk %}{% if request.GET.color %}?color={{ request.GET.color|urlencode }}{% endif %}" tabindex="-1" aria-hidden="true"><div class="art-box">{% include 'shop/_art.html' with cat=p.category photo=p.catalog_photos.0 %}</div></a>
+    <div class="card__body">
+      <span class="card__cat">{{ p.category.name }}</span>
+      <h2><a href="{% url 'product' p.pk %}{% if request.GET.color %}?color={{ request.GET.color|urlencode }}{% endif %}">{{ p.name }}</a></h2>
+      <div class="card__foot"><p class="price">{{ p.price }} TL</p><span class="card__arrow" aria-hidden="true">→</span></div>
+    </div>
+  </article>
+{% empty %}
+  <div class="empty" style="grid-column:1/-1">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-hanger"/></svg>
+    <p>Eşleşen ürün yok.</p>
+    <p><a class="btn btn--ghost" href="{% url 'products' %}">Filtreleri temizle</a></p>
+  </div>
+{% endfor %}</div>
+{% endblock %}

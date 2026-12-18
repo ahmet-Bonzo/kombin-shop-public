@@ -1,0 +1,132 @@
+{% load static %}<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>{% block title %}Kombin Shop{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'shop/css/kombin.css' %}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-hanger" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 30a10 10 0 1 1 13 9.5c-2.4.8-3 2.6-3 5.5v5"/>
+      <path d="M60 50 14 82c-5 3.4-3 9 3 9h86c6 0 8-5.6 3-9L60 50Z"/>
+    </g>
+  </symbol>
+  <symbol id="i-tee" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 18q14 12 28 0l22 10 14 24-16 8-6-10v54H32V50l-6 10-16-8 14-24z"/>
+      <path d="M46 18q14 20 28 0"/>
+      <path d="M32 98h56" opacity=".45"/>
+    </g>
+    <rect x="44" y="58" width="32" height="20" fill="currentColor" opacity=".14"/>
+    <text x="60" y="73" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="13" font-weight="900" fill="currentColor">KS</text>
+  </symbol>
+  <symbol id="i-hoodie" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 30q0-20 18-20t18 20"/>
+      <path d="M42 30 22 40 12 92l14 4 6-36v48h56V60l6 36 14-4-10-52-20-10"/>
+      <path d="M42 30q18 18 36 0"/>
+      <path d="M54 42l-2 16M66 42l2 16"/>
+      <path d="M42 78h36l6 18H36z"/>
+      <path d="M32 102h56M12 86l14 4M94 90l14-4" opacity=".45"/>
+    </g>
+  </symbol>
+  <symbol id="i-cargo" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 12h52l8 96H68L60 48l-8 60H26z"/>
+      <path d="M34 22h52M60 22v26M44 12v10M76 12v10"/>
+      <path d="M30 58h16v22H29zM74 58h16l1 22H74z"/>
+      <path d="M30 64h16M74 64h16" opacity=".55"/>
+      <path d="M27 100h24M69 100h24" opacity=".45"/>
+    </g>
+  </symbol>
+  <symbol id="i-sneaker" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 76q2-18 16-20l22-4q10-12 24-8l12 14q22 4 26 20v10q-50 6-100 0z"/>
+      <path d="M10 78q50 7 100 0"/>
+      <path d="M52 54l6 10M60 50l6 10M68 47l6 10"/>
+      <path d="M28 66l14 10M36 63l14 10" opacity=".55"/>
+      <path d="M14 60q-3 6-4 16"/>
+    </g>
+  </symbol>
+  <symbol id="i-cap" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 78q0-42 40-46 34 0 38 38"/>
+      <path d="M18 78q42-8 78-8 18 2 20 14-40 6-98-2z"/>
+      <path d="M58 32q-12 20-14 42M58 32q10 18 12 40" opacity=".55"/>
+    </g>
+    <circle cx="58" cy="30" r="3.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-jacket" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 16l16 10 16-10 22 10 10 70-16 2-4-38v48H32V60l-4 38-16-2 10-70z"/>
+      <path d="M44 16l8 18 8-8 8 8 8-18"/>
+      <path d="M60 26v82"/>
+      <path d="M40 72l10-8M80 72l-10-8"/>
+      <path d="M32 100h56M12 90l16 2M92 92l16-2" opacity=".45"/>
+    </g>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 40h72l-6 68H30z"/>
+      <path d="M44 48V30q0-16 16-16t16 16v18"/>
+      <path d="M36 92h48" opacity=".45"/>
+    </g>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+      <path d="M60 100 22 62q-14-16 0-32 16-14 38 8 22-22 38-8 14 16 0 32z"/>
+    </g>
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 38 60 18l44 20v50l-44 20-44-20z"/>
+      <path d="M16 38l44 20 44-20M60 58v50"/>
+      <path d="M38 28l44 20" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="i-tag" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 18h44l44 44-44 44-44-44z"/>
+      <circle cx="38" cy="38" r="7"/>
+      <path d="M52 70l18-18M60 78l18-18" opacity=".55"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/"><svg aria-hidden="true"><use href="#i-hanger"/></svg>Kombin Shop</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ana menüyü aç veya kapat">
+    <label for="nav-toggle" class="nav-burger" aria-label="Menüyü aç veya kapat"><span></span><span></span><span></span></label>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="{% url 'products' %}">Ürünler</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'favorites' %}">Favoriler</a>
+        <a href="{% url 'cart' %}">Sepet</a>
+        <a href="{% url 'orders' %}">Siparişler</a>
+        <form method="post" action="{% url 'outfit' %}">{% csrf_token %}<button class="linklike">Kombin öner</button></form>
+        <span class="sep" aria-hidden="true"></span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">Çıkış</button></form>
+      {% else %}
+        <span class="sep" aria-hidden="true"></span>
+        <a href="{% url 'login' %}">Giriş</a>
+        <a href="{% url 'signup' %}">Kayıt ol</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="page">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <a class="brand" href="{% url 'home' %}">Kombin Shop</a>
+    <small>Kombin Shop · Demo mağaza · Ödemeler test ortamındadır</small>
+  </div>
+</footer>
+</body>
+</html>

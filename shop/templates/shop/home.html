@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__copy">
+    <p class="eyebrow">Kombin Shop / Günlük giyim</p>
+    <h1>Giy. Çık.<br><em>Kendin ol.</em></h1>
+    <p class="lead">Basic tişörtler, denim ve sneaker. Günlük kombinini üç temel parçayla kur.</p>
+    <div class="hero__actions">
+      <a class="btn" href="{% url 'products' %}">Koleksiyonu keşfet <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="hero__art">
+    <img src="{% static 'shop/photos/hero.jpg' %}" alt="Beyaz tişört ve jean giyen model" fetchpriority="high">
+  </div>
+</section>
+
+<section class="section" aria-labelledby="essentials">
+  <div class="section__head">
+    <h2 id="essentials">Gardırobun temelleri</h2>
+    <a class="section__link" href="{% url 'products' %}">Tüm ürünler <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="tiles">
+    {% for product in featured_products %}
+      <a class="tile tile--link" href="{% url 'product' product.pk %}">
+        <div class="art-box">{% include 'shop/_art.html' with cat=product.category photo=product.photos.all.0 %}</div>
+        <span class="tile__label">{{ product.name }} <span aria-hidden="true">↗</span></span>
+      </a>
+    {% empty %}
+      <p>Ürünler eklendiğinde burada görünecek.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

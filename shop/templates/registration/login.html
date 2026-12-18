@@ -1,0 +1,14 @@
+{% extends 'shop/base.html' %}{% block title %}Giriş yap · Kombin Shop{% endblock %}{% block content %}
+<div class="auth">
+  <div class="auth__side" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><use href="#i-jacket"/></svg>
+    <p>Tekrar<br>hoş geldin.</p>
+  </div>
+  <div class="auth__form">
+    <span class="eyebrow">Hesap</span>
+    <h1>Giriş yap</h1>
+    <form method="post" class="form-stack">{% csrf_token %}{{ form.as_p }}<button>Giriş yap</button></form>
+    <p class="auth__alt">Hesabın yok mu? <a href="{% url 'signup' %}">Kayıt ol</a></p>
+  </div>
+</div>
+{% endblock %}

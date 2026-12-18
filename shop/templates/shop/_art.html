@@ -1,0 +1,13 @@
+{% load static %}
+{% firstof category cat.name as photo_category %}
+{% if photo %}
+  <img src="{% static photo.image_path %}" alt="{{ photo.color }} — {{ photo.caption }}" loading="lazy" decoding="async">
+{% elif photo_category == 'Üst' %}
+  <img src="{% static 'shop/photos/tee.jpg' %}" alt="Beyaz basic tişört" loading="lazy" decoding="async">
+{% elif photo_category == 'Alt' %}
+  <img src="{% static 'shop/photos/denim.jpg' %}" alt="Mavi denim pantolonlar" loading="lazy" decoding="async">
+{% elif photo_category == 'Ayakkabı' %}
+  <img src="{% static 'shop/photos/sneaker.jpg' %}" alt="Sneaker örneği" loading="lazy" decoding="async">
+{% else %}
+  <span class="photo-placeholder">Fotoğraf henüz eklenmedi</span>
+{% endif %}

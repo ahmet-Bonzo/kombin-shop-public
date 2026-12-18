@@ -1,0 +1,42 @@
+{% extends 'shop/base.html' %}{% load l10n tz %}{% block title %}Sepet · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Alışveriş</span><h1>Sepet</h1></div>
+  <span class="count">{{ items|length }} ürün</span>
+</div>
+
+<div class="split">
+  <div class="rows">
+    {% for i in items %}
+    <article class="row">
+      <div class="art-box">{% include 'shop/_art.html' with cat=i.variant.product.category photo=i.photo %}</div>
+      <div>
+        <p class="row__title"><a href="{% url 'product' i.variant.product_id %}">{{ i.variant }}</a></p>
+        <p class="row__sub">{{ i.variant.product.price }} TL × {{ i.quantity }}</p>
+        {% if i.reserved_until %}<small>Stok ayrıldı: {{ i.reserved_until|timezone:'Europe/Istanbul'|date:"d.m.Y H:i" }} saatine kadar</small>{% endif %}
+      </div>
+      <div class="row__actions">
+        <form method="post" action="{% url 'cart-update' i.pk %}">{% csrf_token %}<label class="sr-only" for="c-{{ i.pk }}">Adet</label><input type="number" id="c-{{ i.pk }}" name="quantity" value="{{ i.quantity|unlocalize }}" min="1" max="{{ i.max_quantity|unlocalize }}" required><button class="btn--ghost">Güncelle</button></form>
+        <form method="post" action="{% url 'cart-update' i.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="0">
+          <button class="btn--ghost">Sepetten kaldır</button>
+        </form>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-bag"/></svg>
+      <p>Sepetin boş.</p>
+      <p><a class="btn" href="{% url 'products' %}">Ürünlere göz at</a></p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <aside class="summary">
+    <h2>Özet</h2>
+    <p class="summary__total">Toplam: {{ total }} TL</p>
+    {% if items %}<p><small>Sepete eklenen stok {{ reservation_minutes }} dakika ayrılır.</small></p><form method="post" action="{% url 'checkout' %}">{% csrf_token %}<input type="hidden" name="checkout_key" value="{{ checkout_key }}"><button>Sipariş oluştur</button></form>
+    <small>Ödeme, sipariş oluşturulduktan sonra sipariş sayfasından yapılır.</small>{% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'shop/base.html' %}{% block title %}Kombin önerisi · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">Sana özel</span><h1>Kombin önerisi</h1></div>
+  <span class="count">{{ products|length }} parça</span>
+</div>
+
+{% if gerekce %}
+  <p class="outfit-reason"><strong>Neden bu kombin?</strong> {{ gerekce }}</p>
+{% endif %}
+<p class="outfit-source"><small>
+  {% if kaynak == 'llm' %}Yapay zekâ önerisi — yerel model{% elif kaynak == 'llm_partial' %}Yapay zekâ önerisi — eksik kalan parçalar katalogdan tamamlandı{% else %}Öneri servisi yanıt vermedi, yedek liste gösteriliyor{% endif %}
+</small></p>
+
+<div class="grid">{% for p in products %}
+  <article class="card">
+    <span class="tag card__badge">0{{ forloop.counter }}</span>
+    <div class="card__media"><div class="art-box">{% include 'shop/_art.html' with cat=p.category photo=p.catalog_photos.0 %}</div></div>
+    <div class="card__body">
+      <span class="card__cat">{{ p.category.name }}</span>
+      <h2><a href="{% url 'product' p.pk %}">{{ p.name }}</a></h2>
+      <div class="card__foot"><p class="price">{{ p.price }} TL</p><span class="card__arrow" aria-hidden="true">→</span></div>
+    </div>
+  </article>
+{% empty %}
+  <div class="empty" style="grid-column:1/-1">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-hanger"/></svg>
+    <p>Uygun ürün bulunamadı.</p>
+    <p><a class="btn btn--ghost" href="{% url 'products' %}">Birkaç ürüne göz at, sonra tekrar dene</a></p>
+  </div>
+{% endfor %}</div>
+{% endblock %}

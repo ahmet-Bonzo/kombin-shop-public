@@ -1,0 +1,109 @@
+{% extends 'shop/base.html' %}
+{% load static l10n %}
+{% block title %}{{ product.name }} · Kombin Shop{% endblock %}
+{% block content %}
+<nav class="product-path" aria-label="Sayfa konumu">
+  <a href="{% url 'home' %}">Mağaza</a>
+  <a href="{% url 'products' %}">Ürünler</a>
+  <a href="{% url 'products' %}?category={{ product.category_id }}">{{ product.category.name }}</a>
+</nav>
+
+{% for message in messages %}
+  <div class="cart-notice" role="status">{{ message }} <a href="{% url 'cart' %}">Sepeti görüntüle →</a></div>
+{% endfor %}
+
+<div class="product-detail" data-product>
+  <figure class="product-photo">
+    <div class="art-box" data-photo-frame>
+      {% include 'shop/_art.html' with cat=product.category photo=product.photos.all.0 %}
+    </div>
+    <div class="product-thumbs" data-photo-gallery role="group" aria-label="Ürün fotoğrafları" hidden>
+      {% for photo in product.photos.all %}
+        <button type="button" class="photo-thumb" data-photo-color="{{ photo.color }}"
+                aria-label="{{ photo.color }} — {{ photo.caption }}" aria-pressed="false" hidden>
+          <img src="{% static photo.image_path %}" alt="" loading="lazy">
+        </button>
+      {% endfor %}
+    </div>
+  </figure>
+
+  <section class="product-info" aria-labelledby="product-name">
+    <p class="eyebrow">{{ product.category.name }}</p>
+    <h1 id="product-name">{{ product.name }}</h1>
+    <p class="price product-price">{{ product.price }} TL</p>
+
+    <div data-picker hidden>
+      <fieldset class="product-options">
+        <legend>Renk</legend>
+        <div class="option-list" data-colors></div>
+      </fieldset>
+      <fieldset class="product-options">
+        <legend>{% if product.category.name == 'Ayakkabı' %}Numara (EU){% else %}Beden{% endif %}</legend>
+        <div class="option-list" data-sizes></div>
+      </fieldset>
+    </div>
+
+    <div data-variant-list>
+      <h2>Renk ve beden seçenekleri</h2>
+      {% for v in variants %}
+        <article class="variant" data-variant data-color="{{ v.color }}" data-size="{{ v.size }}"
+                 data-stock="{{ v.stock|unlocalize }}" data-action="{% url 'cart-add' v.pk %}">
+          <span>{{ v.color }} / {{ v.size }} · {% if v.stock %}{{ v.stock }} adet{% else %}Tükendi{% endif %}</span>
+          {% if v.stock %}
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'cart-add' v.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="return_to_product" value="1">
+                <label for="quantity-{{ v.pk }}">Adet</label>
+                <input type="number" id="quantity-{{ v.pk }}" name="quantity" value="1" min="1" max="{{ v.stock|unlocalize }}" required>
+                <button>Sepete ekle</button>
+              </form>
+            {% else %}
+              <a href="{% url 'login' %}?next={{ request.path|urlencode }}">Giriş yap</a>
+            {% endif %}
+          {% endif %}
+        </article>
+      {% empty %}
+        <p>Bu ürün için henüz beden veya renk seçeneği yok.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="buy-panel" aria-label="Satın alma">
+    <div data-buy hidden>
+      <p class="price buy-panel__price">{{ product.price }} TL</p>
+      <p class="buy-stock" data-stock-message role="status"></p>
+      {% if user.is_authenticated %}
+        <form method="post" id="buy-form" data-buy-form>
+          {% csrf_token %}
+          <input type="hidden" name="return_to_product" value="1">
+          <label for="buy-quantity">Adet</label>
+          <input id="buy-quantity" name="quantity" type="number" min="1" value="1" required disabled>
+          <button class="buy-button" disabled>Sepete ekle</button>
+        </form>
+      {% else %}
+        <a class="btn buy-button" data-login href="{% url 'login' %}?next={{ request.path|urlencode }}">Sepete eklemek için giriş yap</a>
+      {% endif %}
+    </div>
+    <form method="post" action="{% url 'favorite-action' product.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="enabled" value="1">
+      <input type="hidden" name="color" data-favorite-color value="{{ variants.0.color }}">
+      {% if user.is_authenticated %}
+        <button class="btn--ghost buy-favorite"><span aria-hidden="true">♡</span> Favoriye ekle</button>
+      {% else %}
+        <a class="btn btn--ghost buy-favorite" href="{% url 'login' %}?next={{ request.path|urlencode }}"><span aria-hidden="true">♡</span> Favoriye ekle</a>
+      {% endif %}
+    </form>
+  </aside>
+  <div class="mobile-buy" data-mobile-buy hidden>
+    <div><strong>{{ product.price }} TL</strong><span data-mobile-selection></span></div>
+    {% if user.is_authenticated %}
+      <button type="submit" form="buy-form" data-mobile-submit disabled>Sepete ekle</button>
+    {% else %}
+      <a class="btn" href="{% url 'login' %}?next={{ request.path|urlencode }}">Giriş yap</a>
+    {% endif %}
+  </div>
+</div>
+<script src="{% static 'shop/js/product-detail.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'shop/base.html' %}{% load tz %}{% block title %}Sipariş · Kombin Shop{% endblock %}{% block content %}
+<div class="page-head">
+  <div>
+    <a class="eyebrow" href="{% url 'orders' %}">← Siparişler</a>
+    <h1>Sipariş <span class="order-id" style="font-size:.38em;display:block;margin-top:.4em">{{ order.id }}</span></h1>
+  </div>
+  <span class="status status--{{ order.status }}">{{ order.get_status_display }}</span>
+</div>
+
+{% for message in messages %}<p class="summary" role="status">{{ message }}</p>{% endfor %}
+
+<dl class="kv">
+  <div><dt>Ödeme sonucu</dt><dd><span class="status status--{{ order.status }}">{{ order.payment_status_label }}</span></dd></div>
+  <div><dt>Durum</dt><dd><p>{{ order.get_status_display }} — {{ order.total }} TL</p></dd></div>
+  {% if order.tracking_code %}<div><dt>Kargo takip kodu</dt><dd>{{ order.tracking_code }}</dd></div>{% endif %}
+  <div><dt>Tarih</dt><dd>{{ order.created_at|date:"d.m.Y H:i" }}</dd></div>
+</dl>
+
+<div class="split">
+  <div>
+    <h2>Ürünler</h2>
+    <div class="lines">{% for i in order.items.all %}<p>{{ i.product_name }} × {{ i.quantity }} / {{ i.unit_price }} TL</p>{% endfor %}</div>
+
+    <h2>Sipariş takibi</h2>
+    <ol class="tracking-steps">
+      {% for label, timestamp, state in tracking_steps %}
+        <li class="tracking-step tracking-step--{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>
+          <strong>{{ label }}</strong>
+          {% if timestamp %}<time datetime="{{ timestamp|date:'c' }}">{{ timestamp|timezone:'Europe/Istanbul'|date:"d.m.Y H:i" }}</time>
+          {% elif state == 'waiting' %}<small>Bekleniyor</small>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  {% if order.status == 'pending' %}
+  <aside class="summary">
+    <h2 id="payment">Ödeme</h2>
+    {% if order.payment_unconfirmed %}<p>Ödeme sonucu doğrulanamadı. Bu sipariş üzerinden tekrar deneyebilirsin.</p>{% endif %}
+    <p class="summary__total"><span>Toplam</span><span>{{ order.total }} TL</span></p>
+    <form method="post" action="{% url 'pay' order.pk %}">{% csrf_token %}
+      <label for="pay-token">Test kartı</label>
+      <select name="token" id="pay-token" style="margin-bottom:12px"><option value="approved">Demo ödeme: başarılı</option><option value="declined">Demo ödeme: reddedildi</option></select>
+      <button>{% if order.payment_unconfirmed %}Ödemeyi tekrar dene{% else %}Mock ödeme yap{% endif %}</button>
+    </form>
+    <small>Bu bir demo ödemedir; gerçek kart bilgisi istenmez.</small>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}
